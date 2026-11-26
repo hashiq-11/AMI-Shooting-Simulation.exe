@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shooting Session Report - {{SESSION_ID}}</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 28px; color: #1e293b; background: #ffffff; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 22px; }
+  .print-btn { padding: 8px 16px; background: #0f172a; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #f8fafc; }
+  .card h2 { margin: 0 0 10px 0; font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+  .kv { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #e2e8f0; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .hit { background: #dcfce7; color: #166534; }
+  .miss { background: #fee2e2; color: #991b1b; }
+  .target-box { text-align: center; }
+  @media print { .print-btn { display: none; } body { margin: 12px; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>3D Shooting Simulation — Session Report</h1>
+      <div>Session ID: <strong>{{SESSION_ID}}</strong> | Shooter: <strong>{{SHOOTER_NAME}}</strong></div>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Session &amp; Target Details</h2>
+      <div class="kv"><span>Scenario</span><strong>{{SCENARIO_NAME}}</strong></div>
+      <div class="kv"><span>Target</span><strong>{{TARGET_NAME}}</strong></div>
+      <div class="kv"><span>Zone Scoring</span><strong>10 / 8 / 6 / 4 / 2 (Outside = 0)</strong></div>
+      <div class="kv"><span>Started (UTC)</span><strong>{{STARTED_AT_UTC}}</strong></div>
+      <div class="kv"><span>Ended (UTC)</span><strong>{{ENDED_AT_UTC}}</strong></div>
+      <div class="kv"><span>Duration</span><strong>{{DURATION_SECONDS}}s / {{TIME_LIMIT_SECONDS}}s</strong></div>
+      <div class="kv"><span>Completion Status</span><strong>{{END_REASON}}</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>Session Analysis &amp; Score Verification</h2>
+      <div class="kv"><span>Total Score</span><strong>{{TOTAL_SCORE}} pts</strong></div>
+      <div class="kv"><span>Verified Sum of Shots</span><strong>{{VERIFIED_SUM}} pts (Match: {{SCORE_MATCH}})</strong></div>
+      <div class="kv"><span>Shot Count</span><strong>{{SHOT_COUNT}} / {{MAX_SHOTS}}</strong></div>
+      <div class="kv"><span>Hits / Misses</span><strong>{{HIT_COUNT}} / {{MISS_COUNT}} ({{ACCURACY_PERCENT}}%)</strong></div>
+      <div class="kv"><span>Average Points / Shot</span><strong>{{AVG_SCORE}}</strong></div>
+      <div class="kv"><span>Best Shot</span><strong>#{{BEST_SHOT_ORDER}} ({{BEST_SHOT_POINTS}} pts)</strong></div>
+      <div class="kv"><span>Mean Radial Error / Spread</span><strong>{{MEAN_RADIAL_ERROR}} m ({{GROUP_SPREAD}})</strong></div>
+    </div>
+  </div>
+
+  <div class="card target-box">
+    <h2>Target Landing Map (Local Coordinates)</h2>
+    {{TARGET_SVG}}
+  </div>
+
+  <h2>Per-Shot Breakdown</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Elapsed Time</th>
+        <th>Landing (X, Y m)</th>
+        <th>Radial Dist</th>
+        <th>Result</th>
+        <th>Zone</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{SHOT_ROWS}}
+    </tbody>
+  </table>
+</body>
+</html>

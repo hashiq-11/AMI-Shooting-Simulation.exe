@@ -1,0 +1,201 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1475885505750700764
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1555616691306624598}
+  m_Layer: 0
+  m_Name: Socket_Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1555616691306624598
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475885505750700764}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.047402505, z: 0.1545}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1864049851688148976}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3704979800105439742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3237886418716756581}
+  m_Layer: 0
+  m_Name: Socket_Optic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3237886418716756581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3704979800105439742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.059000004, z: 0.0031000017}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1864049851688148976}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5547215536458153362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8602660215215868959}
+  m_Layer: 0
+  m_Name: Socket_Underbarrel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8602660215215868959
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5547215536458153362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.010499988, z: 0.07170001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1864049851688148976}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1936790716414624518
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 609502448958473804, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      propertyPath: m_Name
+      value: Pistol_N
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3237886418716756581}
+    - targetCorrespondingSourceObject: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1555616691306624598}
+    - targetCorrespondingSourceObject: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8602660215215868959}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 609502448958473804, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7967703367427070786}
+  m_SourcePrefab: {fileID: 100100000, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+--- !u!1 &1339187408843670858 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 609502448958473804, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+  m_PrefabInstance: {fileID: 1936790716414624518}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7967703367427070786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339187408843670858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1605b8a2a7853aa448ac65babe757727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.WeaponSockets
+  opticSocket: {fileID: 3237886418716756581}
+  muzzleSocket: {fileID: 1555616691306624598}
+  underbarrelSocket: {fileID: 8602660215215868959}
+  slideTransform: {fileID: 4206475167138218348}
+  triggerTransform: {fileID: 6621111595716510573}
+--- !u!4 &1864049851688148976 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 233821678459084022, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+  m_PrefabInstance: {fileID: 1936790716414624518}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4206475167138218348 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2342076339251413610, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+  m_PrefabInstance: {fileID: 1936790716414624518}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6621111595716510573 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4684364903791460459, guid: db5e776609261fd48b1b120cab91f706, type: 3}
+  m_PrefabInstance: {fileID: 1936790716414624518}
+  m_PrefabAsset: {fileID: 0}

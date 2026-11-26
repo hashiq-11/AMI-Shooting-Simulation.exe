@@ -1,0 +1,31 @@
+Section,Field,Value
+Session,Session ID,SAMPLE9A4C12
+Session,Shooter Name,Shooter_01
+Session,Scenario,Standard 10-Shot Range
+Session,Target,5-Zone Circle Target (0.75m)
+Session,Started At (UTC),2026-11-26T00:10:00.0000000Z
+Session,Ended At (UTC),2026-11-26T00:10:24.8500000Z
+Session,Duration (s),24.85
+Session,Completion Status,ShotLimitReached
+Summary,Total Score,68
+Summary,Shot Count,10
+Summary,Hits,9
+Summary,Misses,1
+Summary,Accuracy (%),90.0
+Summary,Average Score / Shot,6.80
+Summary,Best Shot,#4 (10 pts)
+Summary,Mean Radial Error (m),0.312
+Summary,Group Spread,Moderate
+Summary,Score Verification (Sum == Total),True
+
+ShotOrder,ShotID,TimestampUTC,ElapsedSeconds,TargetLocalX_m,TargetLocalY_m,RadialDistance_m,Result,Zone,Points
+1,SAMPLE9A4C12_S01,2026-11-26T00:10:02.1000000Z,2.10,0.080,0.050,0.094,Hit,Bullseye (10),10
+2,SAMPLE9A4C12_S02,2026-11-26T00:10:04.4500000Z,4.45,-0.190,0.110,0.220,Hit,Inner (8),8
+3,SAMPLE9A4C12_S03,2026-11-26T00:10:06.9000000Z,6.90,0.310,-0.180,0.358,Hit,Middle (6),6
+4,SAMPLE9A4C12_S04,2026-11-26T00:10:09.1200000Z,9.12,-0.040,-0.030,0.050,Hit,Bullseye (10),10
+5,SAMPLE9A4C12_S05,2026-11-26T00:10:11.8000000Z,11.80,0.480,0.210,0.524,Hit,Outer (4),4
+6,SAMPLE9A4C12_S06,2026-11-26T00:10:14.2000000Z,14.20,-0.620,-0.460,0.772,Miss,Miss (0),0
+7,SAMPLE9A4C12_S07,2026-11-26T00:10:16.7500000Z,16.75,0.140,-0.160,0.213,Hit,Inner (8),8
+8,SAMPLE9A4C12_S08,2026-11-26T00:10:19.3000000Z,19.30,-0.220,0.260,0.341,Hit,Middle (6),6
+9,SAMPLE9A4C12_S09,2026-11-26T00:10:22.0500000Z,22.05,0.060,-0.090,0.108,Hit,Bullseye (10),10
+10,SAMPLE9A4C12_S10,2026-11-26T00:10:24.8500000Z,24.85,-0.340,-0.150,0.372,Hit,Middle (6),6

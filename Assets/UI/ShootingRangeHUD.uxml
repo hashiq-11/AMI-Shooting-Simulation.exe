@@ -1,0 +1,234 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/ShootingRangeHUD.uss" />
+
+    <ui:VisualElement name="HudRoot" class="hud-root" picking-mode="Ignore">
+        <!-- Top Section: Telemetry Bar + Toast -->
+        <ui:VisualElement picking-mode="Ignore">
+            <ui:VisualElement name="TopBar" class="top-bar">
+                <ui:VisualElement class="top-group">
+                    <ui:TextField name="ShooterNameInput" value="Shooter_01" class="shooter-input" />
+                    <ui:Label name="SessionIdLabel" text="Session: --------" class="session-id-label" />
+                    <ui:VisualElement name="StatusBadge" class="status-badge status-badge--ready">
+                        <ui:Label name="StatusLabel" text="READY" class="status-badge-text" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="top-group">
+                    <ui:VisualElement class="stat-pill">
+                        <ui:VisualElement class="stat-icon" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Target.Png');" />
+                        <ui:Label name="ShotsLabel" text="Shots: 0 / 10" class="stat-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-pill">
+                        <ui:VisualElement class="stat-icon" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Trophy.Png');" />
+                        <ui:Label name="ScoreLabel" text="Score: 0" class="stat-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="stat-pill">
+                        <ui:VisualElement class="stat-icon" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Time.Png');" />
+                        <ui:Label name="TimerLabel" text="Time: 60.0s" class="stat-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="top-group">
+                    <ui:Button name="StartButton" class="btn btn--primary">
+                        <ui:VisualElement class="btn-icon icon--brass" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Control_Play.Png');" />
+                        <ui:Label text="Start" class="btn-text" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="PauseResumeButton" class="btn">
+                        <ui:VisualElement name="PauseResumeIcon" class="btn-icon icon--ivory" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Control_Pause.Png');" />
+                        <ui:Label name="PauseResumeLabel" text="Pause" class="btn-text" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="RestartButton" class="btn">
+                        <ui:VisualElement class="btn-icon icon--ivory" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Reset.Png');" />
+                        <ui:Label text="Restart" class="btn-text" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="EndButton" class="btn">
+                        <ui:VisualElement class="btn-icon icon--ivory" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Control_Stop.Png');" />
+                        <ui:Label text="End" class="btn-text" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="ToggleAnalysisButton" class="btn">
+                        <ui:VisualElement class="btn-icon icon--ivory" picking-mode="Ignore" style="background-image: url('project://database/Assets/UI/Icons/bar-chart-2.svg');" />
+                        <ui:Label text="Analysis" class="btn-text" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="toast-container" picking-mode="Ignore">
+                <ui:VisualElement class="toast-pill" picking-mode="Ignore">
+                    <ui:Label name="ToastLabel" text="Press Start, then left-click on the target to fire." class="toast-text" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Bottom Workspace: Analysis Drawer (Left) + UDP Dock (Right) -->
+        <ui:VisualElement class="workspace-row" picking-mode="Ignore">
+            <ui:VisualElement name="AnalysisDrawer" class="analysis-drawer hidden">
+                <ui:VisualElement class="drawer-header">
+                    <ui:Label text="Session Analysis, Replay &amp; Reporting" class="drawer-title" />
+                    <ui:Button name="CloseAnalysisButton" text="Hide" class="btn" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="DbBanner" class="db-banner">
+                    <ui:VisualElement class="db-status-row">
+                        <ui:VisualElement class="stat-icon" style="background-image: url('project://database/Assets/UI/Icons/database.svg');" />
+                        <ui:Label name="DbStatusLabel" text="DB Status: Ready" class="db-status-text" />
+                    </ui:VisualElement>
+                    <ui:Button name="RetryDbButton" class="btn btn--amber hidden">
+                        <ui:VisualElement class="btn-icon icon--amber" style="background-image: url('project://database/Assets/UI/Icons/refresh-cw.svg');" />
+                        <ui:Label text="Retry Save" class="btn-text" />
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="kpi-grid">
+                    <ui:VisualElement class="kpi-card">
+                        <ui:Label text="TOTAL SCORE" class="kpi-label" />
+                        <ui:Label name="KpiScoreValue" text="0 pts" class="kpi-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-card">
+                        <ui:Label text="ACCURACY" class="kpi-label" />
+                        <ui:Label name="KpiAccuracyValue" text="0 / 0 (0%)" class="kpi-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-card">
+                        <ui:Label text="AVG / BEST" class="kpi-label" />
+                        <ui:Label name="KpiBestValue" text="0.00 / #0" class="kpi-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-card">
+                        <ui:Label text="GROUPING" class="kpi-label" />
+                        <ui:Label name="KpiGroupValue" text="0.000 m" class="kpi-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Label text="LOCAL REPLAY" class="section-title" />
+                <ui:VisualElement class="replay-bar">
+                    <ui:Button name="PlayReplayButton" class="btn btn--primary">
+                        <ui:VisualElement class="btn-icon icon--emerald" style="background-image: url('project://database/Assets/UI/Icons/play.svg');" />
+                        <ui:Label text="Play" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="PauseReplayButton" class="btn btn--amber">
+                        <ui:VisualElement class="btn-icon icon--amber" style="background-image: url('project://database/Assets/UI/Icons/pause.svg');" />
+                        <ui:Label name="PauseReplayLabel" text="Pause" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="StopReplayButton" class="btn btn--danger">
+                        <ui:VisualElement class="btn-icon icon--rose" style="background-image: url('project://database/Assets/UI/Icons/square.svg');" />
+                        <ui:Label text="Stop" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="PrevShotButton" class="btn">
+                        <ui:VisualElement class="btn-icon icon--muted" style="background-image: url('project://database/Assets/UI/Icons/skip-back.svg');" />
+                        <ui:Label text="Prev" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="NextShotButton" class="btn">
+                        <ui:VisualElement class="btn-icon icon--muted" style="background-image: url('project://database/Assets/UI/Icons/skip-forward.svg');" />
+                        <ui:Label text="Next" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="SpeedButton" class="btn btn--info">
+                        <ui:VisualElement class="btn-icon icon--sky" style="background-image: url('project://database/Assets/UI/Icons/gauge.svg');" />
+                        <ui:Label name="SpeedLabel" text="1x" class="btn-text" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Label name="ReplayStatusLabel" text="Replay ready." class="replay-status-text" />
+
+                <ui:Label text="SHOT BREAKDOWN" class="section-title" />
+                <ui:VisualElement class="shot-table-header">
+                    <ui:Label text="#" class="col-order" />
+                    <ui:Label text="Time" class="col-time" />
+                    <ui:Label text="Local (X, Y) m" class="col-pos" />
+                    <ui:Label text="Result" class="col-res" />
+                    <ui:Label text="Zone" class="col-zone" />
+                    <ui:Label text="Pts" class="col-pts" />
+                </ui:VisualElement>
+                <ui:ScrollView name="ShotTableScroll" class="shot-table-scroll" />
+
+                <ui:VisualElement class="export-bar">
+                    <ui:Button name="ExportCsvButton" class="btn btn--info">
+                        <ui:VisualElement class="btn-icon icon--sky" style="background-image: url('project://database/Assets/UI/Icons/file-spreadsheet.svg');" />
+                        <ui:Label text="Export CSV" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="ExportHtmlButton" class="btn btn--info">
+                        <ui:VisualElement class="btn-icon icon--sky" style="background-image: url('project://database/Assets/UI/Icons/printer.svg');" />
+                        <ui:Label text="Export &amp; Print HTML" class="btn-text" />
+                    </ui:Button>
+                    <ui:Button name="OpenFolderButton" class="btn">
+                        <ui:VisualElement class="btn-icon icon--muted" style="background-image: url('project://database/Assets/UI/Icons/folder-open.svg');" />
+                        <ui:Label text="Reports Folder" class="btn-text" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Label name="ReportStatusLabel" text="" class="report-status-text" />
+            </ui:VisualElement>
+
+            <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1;" />
+
+            <ui:VisualElement name="UdpDock" class="udp-dock">
+                <ui:VisualElement class="udp-header-row">
+                    <ui:VisualElement class="stat-icon" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Wifi.Png');" />
+                    <ui:Label name="UdpHeaderLabel" text="UDP [Listening] Ports: 5005, 5006 | Rx: 0 | Err: 0" class="udp-header-text" />
+                </ui:VisualElement>
+                <ui:Label name="UdpLogLabel" text="Waiting for UDP packets on ports 5005, 5006..." class="udp-log-text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- In-Scene Gun-Anchored Armory UI (Monochrome Gunmetal + White, Visible ONLY in Ready Play Mode) -->
+        <ui:VisualElement name="ArmoryLoadoutBar" class="armory-overlay hidden" picking-mode="Ignore">
+            <!-- Left & Right Weapon Switch Arrows flanking the 3D Pistol -->
+            <ui:Button name="PistolPrevButton" class="btn armory-side-arrow armory-side-arrow--left">
+                <ui:VisualElement class="btn-icon armory-side-arrow-icon" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Arrow_Prev.Png');" />
+            </ui:Button>
+            <ui:Button name="PistolNextButton" class="btn armory-side-arrow armory-side-arrow--right">
+                <ui:VisualElement class="btn-icon armory-side-arrow-icon" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Arrow_Next.Png');" />
+            </ui:Button>
+
+            <!-- Floating Attachment Buttons Anchored on the Gun's 3D Sockets -->
+            <ui:Button name="OpticCycleButton" class="armory-callout-btn">
+                <ui:VisualElement class="armory-callout-icon" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Target.Png');" />
+                <ui:VisualElement class="armory-callout-text" picking-mode="Ignore">
+                    <ui:Label text="OPTIC" class="armory-callout-tag" picking-mode="Ignore" />
+                    <ui:Label name="OpticValueLabel" text="Iron Sights" class="armory-callout-val" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:Button>
+
+            <ui:Button name="MuzzleCycleButton" class="armory-callout-btn">
+                <ui:VisualElement class="armory-callout-icon" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Volume_Mute.Png');" />
+                <ui:VisualElement class="armory-callout-text" picking-mode="Ignore">
+                    <ui:Label text="MUZZLE" class="armory-callout-tag" picking-mode="Ignore" />
+                    <ui:Label name="MuzzleValueLabel" text="Standard" class="armory-callout-val" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:Button>
+
+            <ui:Button name="TacticalCycleButton" class="armory-callout-btn">
+                <ui:VisualElement class="armory-callout-icon" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Target.Png');" />
+                <ui:VisualElement class="armory-callout-text" picking-mode="Ignore">
+                    <ui:Label text="TACTICAL" class="armory-callout-tag" picking-mode="Ignore" />
+                    <ui:Label name="TacticalValueLabel" text="None" class="armory-callout-val" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:Button>
+
+            <!-- Bottom-Center Minimal Weapon Name, Specs & Reset Pill -->
+            <ui:VisualElement class="armory-bottom-bar" picking-mode="Ignore">
+                <ui:VisualElement class="armory-info-pill">
+                    <ui:VisualElement class="armory-info-text-col">
+                        <ui:Label name="PistolValueLabel" text="Pistol K" class="armory-weapon-name" />
+                        <ui:Label name="ArmorySummaryLabel" text="Recoil 100% | Standard" class="armory-footer-mods" />
+                    </ui:VisualElement>
+                    <ui:Button name="ResetViewButton" class="btn armory-reset-btn">
+                        <ui:VisualElement class="btn-icon armory-reset-icon" picking-mode="Ignore" style="background-image: url('project://database/Assets/ThirdParty/Layer Lab/2D Icons-PictoIconPack01/Icons/PictoIcon_128/Icon_PictoIcon_Reset.Png');" />
+                        <ui:Label text="Reset" class="armory-reset-label" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Label text="Drag weapon to inspect • Click attachment tags on gun to customize" class="armory-footer-hint" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Restart Confirmation Modal -->
+        <ui:VisualElement name="RestartModal" class="modal-backdrop hidden">
+            <ui:VisualElement class="modal-card">
+                <ui:VisualElement class="modal-title-row">
+                    <ui:VisualElement class="modal-icon" style="background-image: url('project://database/Assets/UI/Icons/alert-triangle.svg');" />
+                    <ui:Label text="Restart Session?" class="modal-title" />
+                </ui:VisualElement>
+                <ui:Label text="Restarting will discard all shots, trajectories, and score from the current session." class="modal-body" />
+                <ui:VisualElement class="modal-actions">
+                    <ui:Button name="CancelRestartButton" text="Cancel" class="btn" />
+                    <ui:Button name="ConfirmRestartButton" text="Confirm Restart" class="btn btn--danger" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shooting Session Report - SAMPLE9A4C12</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 28px; color: #1e293b; background: #ffffff; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 22px; }
+  .print-btn { padding: 8px 16px; background: #0f172a; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #f8fafc; }
+  .card h2 { margin: 0 0 10px 0; font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+  .kv { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #e2e8f0; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .hit { background: #dcfce7; color: #166534; }
+  .miss { background: #fee2e2; color: #991b1b; }
+  .target-box { text-align: center; }
+  @media print { .print-btn { display: none; } body { margin: 12px; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>3D Shooting Simulation — Session Report</h1>
+      <div>Session ID: <strong>SAMPLE9A4C12</strong> | Shooter: <strong>Shooter_01</strong></div>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Session &amp; Target Details</h2>
+      <div class="kv"><span>Scenario</span><strong>Standard 10-Shot Range</strong></div>
+      <div class="kv"><span>Target</span><strong>5-Zone Circle Target (0.75m)</strong></div>
+      <div class="kv"><span>Zone Scoring</span><strong>10 / 8 / 6 / 4 / 2 (Outside = 0)</strong></div>
+      <div class="kv"><span>Started (UTC)</span><strong>2026-11-26T00:10:00.0000000Z</strong></div>
+      <div class="kv"><span>Ended (UTC)</span><strong>2026-11-26T00:10:24.8500000Z</strong></div>
+      <div class="kv"><span>Duration</span><strong>24.85s / 60s</strong></div>
+      <div class="kv"><span>Completion Status</span><strong>ShotLimitReached</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>Session Analysis &amp; Score Verification</h2>
+      <div class="kv"><span>Total Score</span><strong>68 pts</strong></div>
+      <div class="kv"><span>Verified Sum of Shots</span><strong>68 pts (Match: True)</strong></div>
+      <div class="kv"><span>Shot Count</span><strong>10 / 10</strong></div>
+      <div class="kv"><span>Hits / Misses</span><strong>9 / 1 (90.0%)</strong></div>
+      <div class="kv"><span>Average Points / Shot</span><strong>6.80</strong></div>
+      <div class="kv"><span>Best Shot</span><strong>#1 (10 pts)</strong></div>
+      <div class="kv"><span>Mean Radial Error / Spread</span><strong>0.312 m (Moderate)</strong></div>
+    </div>
+  </div>
+
+  <div class="card target-box">
+    <h2>Target Landing Map (Local Coordinates)</h2>
+    <svg width="280" height="280" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="280" height="280" fill="#f1f5f9" rx="8" />
+      <circle cx="140" cy="140" r="123.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1" />
+      <circle cx="140" cy="140" r="96.9" fill="#334155" stroke="#0f172a" stroke-width="1" />
+      <circle cx="140" cy="140" r="70.6" fill="#2563eb" stroke="#0f172a" stroke-width="1" />
+      <circle cx="140" cy="140" r="44.4" fill="#eab308" stroke="#0f172a" stroke-width="1" />
+      <circle cx="140" cy="140" r="19.7" fill="#dc2626" stroke="#0f172a" stroke-width="1" />
+      <line x1="140" y1="10" x2="140" y2="270" stroke="rgba(0,0,0,0.25)" stroke-width="1" />
+      <line x1="10" y1="140" x2="270" y2="140" stroke="rgba(0,0,0,0.25)" stroke-width="1" />
+      <circle cx="153.1" cy="131.8" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="160.1" y="135.8" font-size="10" font-weight="bold" fill="#0f172a">#1</text>
+      <circle cx="108.8" cy="121.9" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="115.8" y="125.9" font-size="10" font-weight="bold" fill="#0f172a">#2</text>
+      <circle cx="190.9" cy="169.6" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="197.9" y="173.6" font-size="10" font-weight="bold" fill="#0f172a">#3</text>
+      <circle cx="133.4" cy="144.9" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="140.4" y="148.9" font-size="10" font-weight="bold" fill="#0f172a">#4</text>
+      <circle cx="218.8" cy="105.5" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="225.8" y="109.5" font-size="10" font-weight="bold" fill="#0f172a">#5</text>
+      <circle cx="38.2" cy="215.6" r="5" fill="#ef4444" stroke="#000" stroke-width="1" /><text x="45.2" y="219.6" font-size="10" font-weight="bold" fill="#0f172a">#6</text>
+      <circle cx="163.0" cy="166.3" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="170.0" y="170.3" font-size="10" font-weight="bold" fill="#0f172a">#7</text>
+      <circle cx="103.9" cy="97.3" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="110.9" y="101.3" font-size="10" font-weight="bold" fill="#0f172a">#8</text>
+      <circle cx="149.9" cy="154.8" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="156.9" y="158.8" font-size="10" font-weight="bold" fill="#0f172a">#9</text>
+      <circle cx="84.2" cy="164.6" r="5" fill="#22c55e" stroke="#000" stroke-width="1" /><text x="91.2" y="168.6" font-size="10" font-weight="bold" fill="#0f172a">#10</text>
+    </svg>
+  </div>
+
+  <h2>Per-Shot Breakdown</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Elapsed Time</th>
+        <th>Landing (X, Y m)</th>
+        <th>Radial Dist</th>
+        <th>Result</th>
+        <th>Zone</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>#1</td><td>2.10s</td><td>(0.080, 0.050)</td><td>0.094 m</td><td><span class="badge hit">Hit</span></td><td>Bullseye (10)</td><td><strong>10</strong></td></tr>
+      <tr><td>#2</td><td>4.45s</td><td>(-0.190, 0.110)</td><td>0.220 m</td><td><span class="badge hit">Hit</span></td><td>Inner (8)</td><td><strong>8</strong></td></tr>
+      <tr><td>#3</td><td>6.90s</td><td>(0.310, -0.180)</td><td>0.358 m</td><td><span class="badge hit">Hit</span></td><td>Middle (6)</td><td><strong>6</strong></td></tr>
+      <tr><td>#4</td><td>9.12s</td><td>(-0.040, -0.030)</td><td>0.050 m</td><td><span class="badge hit">Hit</span></td><td>Bullseye (10)</td><td><strong>10</strong></td></tr>
+      <tr><td>#5</td><td>11.80s</td><td>(0.480, 0.210)</td><td>0.524 m</td><td><span class="badge hit">Hit</span></td><td>Outer (4)</td><td><strong>4</strong></td></tr>
+      <tr><td>#6</td><td>14.20s</td><td>(-0.620, -0.460)</td><td>0.772 m</td><td><span class="badge miss">Miss</span></td><td>Miss (0)</td><td><strong>0</strong></td></tr>
+      <tr><td>#7</td><td>16.75s</td><td>(0.140, -0.160)</td><td>0.213 m</td><td><span class="badge hit">Hit</span></td><td>Inner (8)</td><td><strong>8</strong></td></tr>
+      <tr><td>#8</td><td>19.30s</td><td>(-0.220, 0.260)</td><td>0.341 m</td><td><span class="badge hit">Hit</span></td><td>Middle (6)</td><td><strong>6</strong></td></tr>
+      <tr><td>#9</td><td>22.05s</td><td>(0.060, -0.090)</td><td>0.108 m</td><td><span class="badge hit">Hit</span></td><td>Bullseye (10)</td><td><strong>10</strong></td></tr>
+      <tr><td>#10</td><td>24.85s</td><td>(-0.340, -0.150)</td><td>0.372 m</td><td><span class="badge hit">Hit</span></td><td>Middle (6)</td><td><strong>6</strong></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
