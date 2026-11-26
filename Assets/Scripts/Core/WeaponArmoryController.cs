@@ -103,7 +103,15 @@ namespace AMIShootingSimulation.Core
             _showcase?.Tick(Time.deltaTime);
         }
 
-        public void ResetShowcaseRotation() => _showcase?.ResetRotation();
+        public void ResetShowcaseRotation()
+        {
+            _showcase?.ResetRotation();
+            if (!IsLoadoutLocked)
+            {
+                _catalog.ResetToDefaults();
+                RebuildWeaponModel(playEffect: true, isWeaponSwap: true);
+            }
+        }
         public Vector3 GetOpticSlotWorldPos() => _assembler != null ? _assembler.OpticSlotWorldPos : transform.position;
         public Vector3 GetMuzzleSlotWorldPos() => _assembler != null ? _assembler.MuzzleSlotWorldPos : transform.position;
         public Vector3 GetTacticalSlotWorldPos() => _assembler != null ? _assembler.TacticalSlotWorldPos : transform.position;

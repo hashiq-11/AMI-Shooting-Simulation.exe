@@ -134,6 +134,14 @@ namespace AMIShootingSimulation.Core
             return true;
         }
 
+        public void ResetToDefaults()
+        {
+            PistolIndex = 0;
+            OpticIndex = 0;
+            MuzzleIndex = 0;
+            TacticalIndex = 0;
+        }
+
         public LoadoutModifiers ComputeModifiers(WeaponSocketProfile profile)
         {
             var pistol = CurrentPistol;
