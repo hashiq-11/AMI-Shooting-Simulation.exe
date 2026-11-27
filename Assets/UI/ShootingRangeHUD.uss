@@ -416,26 +416,26 @@
 
 /* UDP Monitor Dock */
 .udp-dock {
-    width: 440px;
-    min-width: 300px;
-    max-width: 36%;
+    width: 470px;
+    min-width: 320px;
+    max-width: 38%;
     overflow: hidden;
     background-color: rgba(15, 23, 42, 0.86);
     border-color: var(--border-subtle);
     border-width: 1px;
     border-radius: 10px;
-    padding: 12px 16px;
+    padding: 14px 18px;
 }
 
 .udp-header-row {
     flex-direction: row;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .udp-header-text {
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: 15px;
     -unity-font-style: bold;
     white-space: normal;
     flex-shrink: 1;
@@ -443,8 +443,8 @@
 
 .udp-log-text {
     color: var(--text-muted);
-    font-size: 13px;
-    min-height: 95px;
+    font-size: 14px;
+    min-height: 112px;
     white-space: normal;
     -unity-font-definition: url("project://database/Assets/UI/Fonts/JetBrainsMonoSDF.asset");
 }
@@ -578,7 +578,7 @@
 
 .armory-callout-tag {
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 13px;
     -unity-font-style: bold;
     letter-spacing: 1.1px;
 }
@@ -650,10 +650,177 @@
 
 .armory-footer-hint {
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 6px;
 }
 
 .hidden {
     display: none;
+}
+
+.btn--compact {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.btn--compact .btn-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+}
+
+.btn--compact .btn-text {
+    font-size: 14px;
+}
+
+.db-banner-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.udp-controls-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.udp-controls-row > .btn {
+    margin-left: 0;
+    margin-right: 6px;
+}
+
+.udp-target-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.udp-target-label {
+    color: var(--text-muted);
+    font-size: 14px;
+    -unity-font-style: bold;
+    margin-right: 6px;
+}
+
+.udp-target-host {
+    flex-grow: 1;
+    margin-right: 6px;
+    background-color: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 4px 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.udp-target-host > .unity-text-field__input,
+.udp-target-port > .unity-text-field__input {
+    background-color: transparent;
+    border-width: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/JetBrainsMonoSDF.asset");
+}
+
+.udp-target-port {
+    width: 74px;
+    margin-right: 6px;
+    background-color: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 4px 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+/* MySQL Settings Modal */
+.db-modal-card {
+    width: 580px;
+    max-width: 92%;
+}
+
+.db-modal-source {
+    color: var(--text-muted);
+    font-size: 14px;
+    white-space: normal;
+    margin-bottom: 14px;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/JetBrainsMonoSDF.asset");
+}
+
+.db-form-row {
+    flex-direction: row;
+    margin-bottom: 12px;
+}
+
+.db-form-col {
+    flex-grow: 1;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.db-form-col--last {
+    margin-right: 0;
+}
+
+.db-form-col--wide {
+    flex-grow: 3;
+}
+
+.db-form-col--narrow {
+    flex-grow: 1;
+    max-width: 120px;
+}
+
+.db-field-label {
+    color: var(--text-muted);
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 0.9px;
+    margin-bottom: 5px;
+}
+
+.db-modal-input {
+    background-color: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.db-modal-input > .unity-text-field__input {
+    background-color: transparent;
+    border-width: 0;
+    color: var(--text-primary);
+    font-size: 15px;
+    -unity-font-definition: url("project://database/Assets/UI/Fonts/JetBrainsMonoSDF.asset");
+}
+
+.db-modal-status {
+    color: var(--text-muted);
+    background-color: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 15px;
+    white-space: normal;
+    margin-top: 6px;
+    margin-bottom: 16px;
+}
+
+.db-modal-status--success {
+    color: #D1FAE5;
+    background-color: rgba(16, 185, 129, 0.18);
+    border-color: rgba(16, 185, 129, 0.45);
+}
+
+.db-modal-status--error {
+    color: #FEE2E2;
+    background-color: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.45);
 }

@@ -44,10 +44,10 @@ Assets/
 | **Audio & VFX** | `ShootingAudioController.cs`, `ShootingVfxController.cs` | Clip-based audio playback and ParticleSystem/PointLight muzzle & impact VFX. |
 | **Replay** | `ReplayController.cs` | Non-destructive local replay of recorded shots in original order with projectile animation, trails, markers, and timing. |
 | **Shot Analysis** | `ShotAnalyzer.cs` | Computes accuracy %, score verification (`sum == total`), average score, best shot, and mean radial error. |
-| **MySQL Persistence** | `DatabaseConfigLoader.cs`, `MySqlSessionRepository.cs` | Async transactional MySQL save via `MySqlConnector` with `MySqlConnectionStringBuilder` (excludes trajectory/replay data). |
-| **UDP Listener** | `MultiPortUdpListener.cs` | Dedicated background `Thread` per UDP port with `ConcurrentQueue<UdpMessageEvent>` main-thread marshalling and payload/queue caps. |
+| **MySQL Persistence** | `DatabaseConfigLoader.cs`, `MySqlSessionRepository.cs` | Async transactional MySQL save via `MySqlConnector` with `MySqlConnectionStringBuilder`, auto DB/table provisioning, and multi-source config resolution (excludes trajectory/replay data). |
+| **UDP Telemetry** | `MultiPortUdpListener.cs` | Bidirectional non-blocking UDP: dedicated background `Thread` per RX port (`5005`, `5006`) + async continuous TX (`TELEMETRY`, `SHOT`, `STATE`, `PING`) with `ConcurrentQueue<UdpMessageEvent>` main-thread marshalling. |
 | **Reporting** | `SessionReportExporter.cs` | Exports editable `.csv` and printable `.html` (via `session_report_template.html` + embedded SVG target map). |
-| **UI Presenters** | `SimulationHUDController.cs`, `HudTelemetryPresenter.cs`, `AnalysisDrawerPresenter.cs`, `UdpMonitorPresenter.cs`, `ArmoryOverlayPresenter.cs` | UI Toolkit HUD, 3D socket-anchored armory tags, post-round delayed analysis drawer, replay controls, and UDP monitor. |
+| **UI Presenters** | `SimulationHUDController.cs`, `HudTelemetryPresenter.cs`, `AnalysisDrawerPresenter.cs`, `UdpMonitorPresenter.cs`, `ArmoryOverlayPresenter.cs`, `DbSettingsPresenter.cs` | UI Toolkit HUD, 3D socket-anchored armory tags, post-round delayed analysis drawer, replay controls, live UDP TX/RX monitor, and in-app MySQL settings modal. |
 
 ---
 
@@ -95,42 +95,43 @@ Assets/
 
 ## 5. MySQL Database Setup & Persistence
 
-### Local Setup (MySQL / XAMPP)
-1. Install and start a local **MySQL 8.x** or **MariaDB** server (e.g., via **XAMPP Control Panel** → Start **MySQL** on port `3306`).
-2. Import `Database/schema.sql` to create the `ami_shooting_sim` database and tables (`shooting_sessions`, `session_shots`):
-   ```bash
-   mysql -u root -p < Database/schema.sql
-   ```
-   *(Or in phpMyAdmin: **Import** → select `Database/schema.sql` → **Go**.)*
-3. Configure credentials **without committing secrets**:
-   - **Option A (Config File)**: Copy `Assets/StreamingAssets/db_config.example.json` to `Assets/StreamingAssets/db_config.json` (gitignored) and set your local password (`""` for default XAMPP).
-   - **Option B (Environment Variables)**: Set `AMI_DB_HOST`, `AMI_DB_PORT`, `AMI_DB_NAME`, `AMI_DB_USER`, and `AMI_DB_PASSWORD` (overrides `db_config.json`).
+### Quick Setup (In-App or Local MySQL / XAMPP)
+1. Start a local or LAN **MySQL 8.x** / **MariaDB** server (e.g., **XAMPP Control Panel** → Start **MySQL** on port `3306`).
+2. **No manual SQL import required:** On **Test Connection**, **Save & Apply**, or session end, `MySqlSessionRepository` automatically runs `CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS` for `shooting_sessions` and `session_shots` (if your DB user has privileges). You can still import `Database/schema.sql` manually if preferred.
+3. **Configure connection credentials** (never committed to Git):
+   - **Option A (In-App `DB` Modal — Recommended):** Click **DB** in the top-right HUD bar (or **DB Settings** in the Analysis banner), enter `Host / IP`, `Port`, `Database Name`, `Username`, and `Password`, then click **Test Connection** and **Save & Apply**.
+   - **Option B (`db_config.json` next to `.exe`):** Place `db_config.json` next to `AMI-Shooting-Simulation.exe` (or copy `Assets/StreamingAssets/db_config.example.json` to `Assets/StreamingAssets/db_config.json` in Editor). `.json.txt` aliases created by Notepad are also supported.
+   - **Option C (Environment Variables):** Set `AMI_DB_HOST`, `AMI_DB_PORT`, `AMI_DB_NAME`, `AMI_DB_USER`, `AMI_DB_PASSWORD`, and optional `AMI_DB_SSL_MODE`.
+
+**Configuration Precedence (lowest → highest):**
+`Built-in defaults` → `StreamingAssets/db_config.json` → `<ExeDir>/db_config.json` → `Application.persistentDataPath/db_config.json` (In-App DB Settings) → `AMI_DB_*` Environment Variables.
 
 ### Persistence Behavior & Error Handling
-- On session end, `MySqlSessionRepository` saves `shooting_sessions` and `session_shots` inside an async SQL transaction using parameterized queries and `MySqlConnectionStringBuilder`.
+- On session end, `MySqlSessionRepository` saves `shooting_sessions` and `session_shots` inside an async SQL transaction using parameterized queries and `MySqlConnectionStringBuilder` (`AllowPublicKeyRetrieval = true`, `SslMode = Preferred` by default).
 - **Trajectory and replay data remain strictly local and are NOT sent to MySQL.**
-- The Analysis drawer banner shows **Saved to MySQL** or **MySQL Save Failed: &lt;reason&gt;**.
-- If MySQL is offline or credentials fail, the simulation **does not crash**—in-memory results remain available for replay and report export, and a **Retry Save** button lets you retry once MySQL is running.
+- The Analysis drawer banner shows **Saved to MySQL** or exact diagnostics including `<host>:<port>/<database> | <configSource>: <reason>`.
+- If MySQL is offline or unreachable, the simulation **does not crash**—in-memory results remain available for replay and report export, and **Retry Save** / **DB Settings** let you fix and retry immediately.
 
 ---
 
-## 6. Multi-Port Threaded UDP Listener
+## 6. Continuous Bidirectional UDP Telemetry
 
-`MultiPortUdpListener` listens on multiple configured ports (default: **`5005`**, **`5006`**) using one dedicated background `Thread` per port (`IsBackground = true`, `ReceiveTimeout = 500 ms`):
+`MultiPortUdpListener` runs continuous non-blocking UDP **Receive (`Rx`)** and **Send (`Tx`)**:
 
-- **Lifecycle**: Starts automatically in `OnEnable()` and closes all `UdpClient` sockets and joins worker threads cleanly in `OnDisable()` / `OnApplicationQuit()`.
-- **Main-Thread Safety**: Background threads never touch Unity objects. Received events are pushed into a bounded `ConcurrentQueue<UdpMessageEvent>` (max 256 queued, 2048-byte payload cap) and drained on the main thread in `Update()`.
-- **Supported Message Formats**:
+- **Multi-Port Receive (`Rx`):** Listens on configured ports (default: **`5005`**, **`5006`**) using one dedicated background `Thread` per port (`IsBackground = true`, `ReceiveTimeout = 500 ms`).
+- **Continuous Send (`Tx`):** Sends non-blocking async UDP JSON packets (`SendAsync`) every `1.0s` (`TELEMETRY` heartbeat with session ID, state, shots, score, remaining time) plus instant event packets (`SHOT`, `STATE`, `PING`, `TARGET_SET`).
+- **In-App Controls:** The top-right UDP dock displays live `Tx` / `Rx` / `Err` counters, **`Stream: ON/OFF`**, **`Send Ping`**, and runtime **`TX: [Host] [Port] [Apply]`** fields (default `127.0.0.1:5005` loopback, or point to any external IP/port).
+- **Lifecycle & Thread Safety:** Background threads never touch Unity objects; events pass through a bounded `ConcurrentQueue<UdpMessageEvent>` (max 256 queued, 2048-byte payload cap) drained on the main thread, and sockets/threads close cleanly on `OnDisable()` / `OnApplicationQuit()`.
+- **Supported Inbound Message Formats:**
   - Plain text: `PING`, `NOTE:<message>`, `START`, `PAUSE`, `RESUME`, `END`
   - JSON: `{"command":"NOTE","detail":"Range telemetry online"}`
-- **Error Handling**: Empty datagrams, invalid JSON, and socket errors increment `Err` and log safely to the on-screen UDP Monitor without crashing or blocking.
 
-### Demonstrating Live UDP Reception
-While a session is running in Unity (Editor or standalone build), run:
+### Demonstrating Two-Way UDP Communication
+While the simulation is running (in Unity Editor or the standalone `.exe`), set `TX` port in the UDP dock to **`5007`** and click **Apply**, then run:
 ```bash
-python Tools/send_udp_test.py
+python Tools/send_udp_test.py --listen-port 5007
 ```
-The UDP Monitor panel (top-right) updates live across ports `5005` and `5006` (`Rx: 3 | Err: 2`) while the 3D simulation continues running smoothly.
+PowerShell prints both outbound `[UNITY -> PY]` telemetry arriving on `:5007` and `[PY -> UNITY]` packets streaming continuously to `:5005` / `:5006` (use `--once` for a single 5-packet validation burst).
 
 ---
 

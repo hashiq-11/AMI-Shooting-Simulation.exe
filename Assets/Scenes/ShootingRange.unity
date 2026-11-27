@@ -270,6 +270,61 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!1 &38386059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 38386060}
+  - component: {fileID: 38386061}
+  m_Layer: 0
+  m_Name: VfxSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &38386060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38386059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 709466834}
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &38386061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38386059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac41630c0fb40a4ba9db19d439e1863, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.ShootingVfxController
+  muzzleFlashPrefab: {fileID: 1535934869373146647, guid: e7541754b5ec4c24d8d4cb87e4acc787, type: 3}
+  shellEjectPrefab: {fileID: 1827221110058685408, guid: af7aac0fb976ff6449def0be5a516e18, type: 3}
+  targetHitPrefab: {fileID: 3559899930747436098, guid: 9955a43898db2044ea2073fbe7c3d885, type: 3}
+  bullseyeHitPrefab: {fileID: 1925387024922850891, guid: 74556ac9a789c7448895180d4eb0ae38, type: 3}
+  missDustPrefab: {fileID: 3628684648334376434, guid: 29f03ab0e49b8214dbc3a1aee24eb751, type: 3}
+  equipFlashPrefab: {fileID: 4811898690901100507, guid: 0a532251c87819b498f248446f468a18, type: 3}
+  muzzleLight: {fileID: 709466833}
+  muzzleLightColor: {r: 1, g: 0.78, b: 0.25, a: 1}
+  muzzleLightIntensity: 4.5
+  muzzleLightDuration: 0.05
 --- !u!1 &56909830
 GameObject:
   m_ObjectHideFlags: 0
@@ -718,6 +773,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 373764194}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &246813315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 246813316}
+  - component: {fileID: 246813317}
+  m_Layer: 0
+  m_Name: SessionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &246813316
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246813315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &246813317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246813315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e552b191a183b4244959a10f21b50b95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.SessionManager
+  placeholderShooterName: Shooter_01
+  scenarioName: Standard 10-Shot Range
+  targetName: 5-Zone Circle Target (0.75m)
+  timeLimitSeconds: 60
+  maxShots: 10
+  targetController: {fileID: 1114408996}
+  shooterController: {fileID: 1098677960}
+  replayController: {fileID: 735628024}
 --- !u!1 &365517593
 GameObject:
   m_ObjectHideFlags: 0
@@ -791,6 +898,96 @@ Transform:
   - {fileID: 126825107}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &392867363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 392867365}
+  - component: {fileID: 392867364}
+  m_Layer: 0
+  m_Name: WeaponArmory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &392867364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392867363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5852a10f0e503f8409b81af226daf525, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.WeaponArmoryController
+  sessionManager: {fileID: 246813317}
+  weaponController: {fileID: 408915513}
+  vfxController: {fileID: 38386061}
+  audioController: {fileID: 1412947765}
+  hudDocument: {fileID: 1616445525}
+  pistolPrefabs:
+  - {fileID: 4410158046358372184, guid: 1f9baf903740c8d4a95d21e698c48ae5, type: 3}
+  - {fileID: 9191429374548744628, guid: 051c9ca59016f974b9c3ad4a5531dcb3, type: 3}
+  - {fileID: 5439955444435758150, guid: ebe60cabd54ea264e85d026b7480715c, type: 3}
+  - {fileID: 93004820096121294, guid: 6e95cba40eeeecd4e86bc0673a465c95, type: 3}
+  - {fileID: 5191973517605551876, guid: b5e5b70961c8ea746ace5726955586da, type: 3}
+  - {fileID: 5593622111357033672, guid: 47a2a0c946013a04e9facdc0416bb8db, type: 3}
+  - {fileID: 1339187408843670858, guid: cb2c2042d5f30f54d9e53f5971149437, type: 3}
+  - {fileID: 1788573520851763956, guid: eee9cfa6ba9735b40bfbfffa8b7f2ecb, type: 3}
+  - {fileID: 1883946871628145710, guid: 030498e3d2efad3479cd8798bc8f325c, type: 3}
+  - {fileID: 7674553556915171819, guid: 9743225a01e80ba41bdc4c77133f9ef2, type: 3}
+  opticPrefabs:
+  - {fileID: 7728920272147868039, guid: da80491bdfa8a4d4099087d8d9882fa5, type: 3}
+  - {fileID: 8958505532115501636, guid: 86fede177a3e9c4478aa6bbaa40f2675, type: 3}
+  - {fileID: 3941399159645497256, guid: 844954bcce654694498705f0565c0fdf, type: 3}
+  - {fileID: 5235218784748659612, guid: f797d7d17abb1e54787cfdaeed7c918d, type: 3}
+  - {fileID: 971299585679427140, guid: e9a904c94c6453a4e98431179ba7ee03, type: 3}
+  - {fileID: 2176426321403553203, guid: f6b0a2bb4d4e3b24d96a5f57b1b437b4, type: 3}
+  muzzlePrefabs:
+  - {fileID: 3900889016485994190, guid: 288b567ad1bb9dd45803a914d1db4e92, type: 3}
+  - {fileID: 941053086351961329, guid: 60fcc049f3c86aa4ca44cf26641ad3a5, type: 3}
+  - {fileID: 5822383534051367090, guid: e4d8301bcbd42454684138b414beb88e, type: 3}
+  - {fileID: 6226393670924348873, guid: c0ee5379a43ca7c4285e838129971b2f, type: 3}
+  - {fileID: 4982494849435327033, guid: 94c999d148e3a674398d8fe5c4c96cb9, type: 3}
+  - {fileID: 6319454821714768158, guid: 4bcb62040564c36458da274ce05e7ad2, type: 3}
+  - {fileID: 3239797362858031111, guid: 930cfcb05931e3841b78ac19e4ce305c, type: 3}
+  tacticalPrefabs:
+  - {fileID: 8608776841690127240, guid: 85258419849bf5946aae3f12b817aeea, type: 3}
+  - {fileID: 6165757628234690514, guid: 247c68c8a99c664438d7ec61e70e5ff8, type: 3}
+  - {fileID: 994396628511714559, guid: b76e7ce3e41b1b744ab957b32013dd69, type: 3}
+  - {fileID: 4742436121002867183, guid: 7b35475175bcb634a8c30ba39feef354, type: 3}
+  showcasePosition: {x: 0, y: 1.56, z: -8.85}
+  showcaseScale: 1.65
+  defaultPitch: 6
+  defaultYaw: -112
+  dragSensitivity: 0.32
+  returnDelaySeconds: 1.6
+  returnSmoothSpeed: 4.5
+  transitionSpeed: 10
+  stancePosition: {x: 0.2, y: 1.47, z: -9.52}
+  stanceScale: 1.05
+--- !u!4 &392867365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392867363}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &397577066
 GameObject:
   m_ObjectHideFlags: 0
@@ -820,7 +1017,13 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1448468353}
+  - {fileID: 246813316}
+  - {fileID: 1098677959}
+  - {fileID: 735628023}
+  - {fileID: 830801935}
+  - {fileID: 392867365}
+  - {fileID: 1412947767}
+  - {fileID: 38386060}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &408915508
@@ -937,7 +1140,7 @@ MonoBehaviour:
   muzzlePoint: {fileID: 725767935}
   slideTransform: {fileID: 408915511}
   triggerTransform: {fileID: 408915509}
-  sessionManager: {fileID: 1448468351}
+  sessionManager: {fileID: 246813317}
   laserLine: {fileID: 15218308}
   aimDistance: 15
   aimSmoothSpeed: 18
@@ -1445,12 +1648,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 709466832}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1448468353}
+  m_Father: {fileID: 38386060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &725767934
 GameObject:
@@ -1484,6 +1687,57 @@ Transform:
   - {fileID: 687406687}
   m_Father: {fileID: 408915510}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &735628022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 735628023}
+  - component: {fileID: 735628024}
+  m_Layer: 0
+  m_Name: ReplayController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &735628023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735628022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &735628024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735628022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dca567a6fd4969b488c0eaf15ca4e21e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Replay.ReplayController
+  targetController: {fileID: 1114408996}
+  vfxController: {fileID: 38386061}
+  audioController: {fileID: 1412947765}
+  trailPrefab: {fileID: 5707287043996687475, guid: 88c12ea692ed28149ab3b3ce5c70eddb, type: 3}
+  projectileTravelDuration: 0.16
+  trailWidth: 0.022
+  keepPreviousReplayTrailsVisible: 1
 --- !u!21 &752860049
 Material:
   serializedVersion: 8
@@ -1606,6 +1860,57 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1 &830801934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 830801935}
+  - component: {fileID: 830801936}
+  m_Layer: 0
+  m_Name: UdpTelemetry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &830801935
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830801934}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &830801936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830801934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e31ae99e1ecc80b46a92a9ba78e8991c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Networking.MultiPortUdpListener
+  listenPorts: 8d1300008e130000
+  startOnEnable: 1
+  continuousStreamEnabled: 1
+  sendTargetHost: 127.0.0.1
+  sendTargetPort: 5005
+  streamIntervalSeconds: 1
+  sessionManager: {fileID: 246813317}
 --- !u!1 &856387447
 GameObject:
   m_ObjectHideFlags: 0
@@ -1719,6 +2024,66 @@ Transform:
   m_Children: []
   m_Father: {fileID: 373764194}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1098677958
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1098677959}
+  - component: {fileID: 1098677960}
+  m_Layer: 0
+  m_Name: ShooterController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1098677959
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1098677958}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1098677960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1098677958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b62f69c23b715a14596849b9c8f62aab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.ShooterController
+  shooterCamera: {fileID: 1386757237}
+  firingOrigin: {fileID: 725767935}
+  targetController: {fileID: 1114408996}
+  sessionManager: {fileID: 246813317}
+  weaponController: {fileID: 408915513}
+  weaponArmoryController: {fileID: 392867364}
+  vfxController: {fileID: 38386061}
+  audioController: {fileID: 1412947765}
+  hudDocument: {fileID: 1616445525}
+  tracerPrefab: {fileID: 5707287043996687475, guid: 88c12ea692ed28149ab3b3ce5c70eddb, type: 3}
+  maxRayDistance: 120
+  liveTracerDuration: 0.45
+  tracerWidth: 0.018
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1114408995
 GameObject:
   m_ObjectHideFlags: 0
@@ -2201,7 +2566,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1713249290}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1448468345
+--- !u!1 &1412947764
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2209,94 +2574,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1448468353}
-  - component: {fileID: 1448468351}
-  - component: {fileID: 1448468352}
-  - component: {fileID: 1448468350}
-  - component: {fileID: 1448468349}
-  - component: {fileID: 1448468348}
-  - component: {fileID: 1448468347}
-  - component: {fileID: 1448468346}
-  - component: {fileID: 1448468354}
+  - component: {fileID: 1412947767}
+  - component: {fileID: 1412947766}
+  - component: {fileID: 1412947765}
   m_Layer: 0
-  m_Name: SimulationManagers
+  m_Name: AudioSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1448468346
+--- !u!114 &1412947765
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5852a10f0e503f8409b81af226daf525, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.WeaponArmoryController
-  sessionManager: {fileID: 1448468351}
-  weaponController: {fileID: 408915513}
-  vfxController: {fileID: 1448468348}
-  audioController: {fileID: 1448468347}
-  hudDocument: {fileID: 1616445525}
-  pistolPrefabs:
-  - {fileID: 4410158046358372184, guid: 1f9baf903740c8d4a95d21e698c48ae5, type: 3}
-  - {fileID: 9191429374548744628, guid: 051c9ca59016f974b9c3ad4a5531dcb3, type: 3}
-  - {fileID: 5439955444435758150, guid: ebe60cabd54ea264e85d026b7480715c, type: 3}
-  - {fileID: 93004820096121294, guid: 6e95cba40eeeecd4e86bc0673a465c95, type: 3}
-  - {fileID: 5191973517605551876, guid: b5e5b70961c8ea746ace5726955586da, type: 3}
-  - {fileID: 5593622111357033672, guid: 47a2a0c946013a04e9facdc0416bb8db, type: 3}
-  - {fileID: 1339187408843670858, guid: cb2c2042d5f30f54d9e53f5971149437, type: 3}
-  - {fileID: 1788573520851763956, guid: eee9cfa6ba9735b40bfbfffa8b7f2ecb, type: 3}
-  - {fileID: 1883946871628145710, guid: 030498e3d2efad3479cd8798bc8f325c, type: 3}
-  - {fileID: 7674553556915171819, guid: 9743225a01e80ba41bdc4c77133f9ef2, type: 3}
-  opticPrefabs:
-  - {fileID: 7728920272147868039, guid: da80491bdfa8a4d4099087d8d9882fa5, type: 3}
-  - {fileID: 8958505532115501636, guid: 86fede177a3e9c4478aa6bbaa40f2675, type: 3}
-  - {fileID: 3941399159645497256, guid: 844954bcce654694498705f0565c0fdf, type: 3}
-  - {fileID: 5235218784748659612, guid: f797d7d17abb1e54787cfdaeed7c918d, type: 3}
-  - {fileID: 971299585679427140, guid: e9a904c94c6453a4e98431179ba7ee03, type: 3}
-  - {fileID: 2176426321403553203, guid: f6b0a2bb4d4e3b24d96a5f57b1b437b4, type: 3}
-  muzzlePrefabs:
-  - {fileID: 3900889016485994190, guid: 288b567ad1bb9dd45803a914d1db4e92, type: 3}
-  - {fileID: 941053086351961329, guid: 60fcc049f3c86aa4ca44cf26641ad3a5, type: 3}
-  - {fileID: 5822383534051367090, guid: e4d8301bcbd42454684138b414beb88e, type: 3}
-  - {fileID: 6226393670924348873, guid: c0ee5379a43ca7c4285e838129971b2f, type: 3}
-  - {fileID: 4982494849435327033, guid: 94c999d148e3a674398d8fe5c4c96cb9, type: 3}
-  - {fileID: 6319454821714768158, guid: 4bcb62040564c36458da274ce05e7ad2, type: 3}
-  - {fileID: 3239797362858031111, guid: 930cfcb05931e3841b78ac19e4ce305c, type: 3}
-  tacticalPrefabs:
-  - {fileID: 8608776841690127240, guid: 85258419849bf5946aae3f12b817aeea, type: 3}
-  - {fileID: 6165757628234690514, guid: 247c68c8a99c664438d7ec61e70e5ff8, type: 3}
-  - {fileID: 994396628511714559, guid: b76e7ce3e41b1b744ab957b32013dd69, type: 3}
-  - {fileID: 4742436121002867183, guid: 7b35475175bcb634a8c30ba39feef354, type: 3}
-  showcasePosition: {x: 0, y: 1.56, z: -8.85}
-  showcaseScale: 1.65
-  defaultPitch: 6
-  defaultYaw: -112
-  dragSensitivity: 0.32
-  returnDelaySeconds: 1.6
-  returnSmoothSpeed: 4.5
-  transitionSpeed: 10
-  stancePosition: {x: 0.2, y: 1.47, z: -9.52}
-  stanceScale: 1.05
---- !u!114 &1448468347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
+  m_GameObject: {fileID: 1412947764}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc2b3247df701547a7942cf60699496, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.ShootingAudioController
   masterVolume: 0.75
-  sfxSource: {fileID: 1448468354}
+  sfxSource: {fileID: 1412947766}
   gunshotClip: {fileID: 8300000, guid: a2d14aaf4d45f304eb385d628656d081, type: 3}
   suppressedGunshotClip: {fileID: 8300000, guid: 7509e152f124fdc4da8d11544f483da1, type: 3}
   targetHitClip: {fileID: 8300000, guid: 7fa05a3dd7c25f84f8d344638e5e089d, type: 3}
@@ -2305,133 +2606,13 @@ MonoBehaviour:
   weaponSwapClip: {fileID: 8300000, guid: 39c2a98cfbd721d4bb6d2eea2e2f2a1c, type: 3}
   accessoryAttachClip: {fileID: 8300000, guid: 39c2a98cfbd721d4bb6d2eea2e2f2a1c, type: 3}
   uiStartClip: {fileID: 8300000, guid: 39c2a98cfbd721d4bb6d2eea2e2f2a1c, type: 3}
---- !u!114 &1448468348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ac41630c0fb40a4ba9db19d439e1863, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.ShootingVfxController
-  muzzleFlashPrefab: {fileID: 1535934869373146647, guid: e7541754b5ec4c24d8d4cb87e4acc787, type: 3}
-  shellEjectPrefab: {fileID: 1827221110058685408, guid: af7aac0fb976ff6449def0be5a516e18, type: 3}
-  targetHitPrefab: {fileID: 3559899930747436098, guid: 9955a43898db2044ea2073fbe7c3d885, type: 3}
-  bullseyeHitPrefab: {fileID: 1925387024922850891, guid: 74556ac9a789c7448895180d4eb0ae38, type: 3}
-  missDustPrefab: {fileID: 3628684648334376434, guid: 29f03ab0e49b8214dbc3a1aee24eb751, type: 3}
-  equipFlashPrefab: {fileID: 4811898690901100507, guid: 0a532251c87819b498f248446f468a18, type: 3}
-  muzzleLight: {fileID: 709466833}
-  muzzleLightColor: {r: 1, g: 0.78, b: 0.25, a: 1}
-  muzzleLightIntensity: 4.5
-  muzzleLightDuration: 0.05
---- !u!114 &1448468349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e31ae99e1ecc80b46a92a9ba78e8991c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Networking.MultiPortUdpListener
-  listenPorts: 8d1300008e130000
-  startOnEnable: 1
-  sessionManager: {fileID: 1448468351}
---- !u!114 &1448468350
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dca567a6fd4969b488c0eaf15ca4e21e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Replay.ReplayController
-  targetController: {fileID: 1114408996}
-  vfxController: {fileID: 1448468348}
-  audioController: {fileID: 1448468347}
-  trailPrefab: {fileID: 5707287043996687475, guid: 88c12ea692ed28149ab3b3ce5c70eddb, type: 3}
-  projectileTravelDuration: 0.16
-  trailWidth: 0.022
-  keepPreviousReplayTrailsVisible: 1
---- !u!114 &1448468351
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e552b191a183b4244959a10f21b50b95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.SessionManager
-  placeholderShooterName: Shooter_01
-  scenarioName: Standard 10-Shot Range
-  targetName: 5-Zone Circle Target (0.75m)
-  timeLimitSeconds: 60
-  maxShots: 10
-  targetController: {fileID: 1114408996}
-  shooterController: {fileID: 1448468352}
-  replayController: {fileID: 1448468350}
---- !u!114 &1448468352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b62f69c23b715a14596849b9c8f62aab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.Core.ShooterController
-  shooterCamera: {fileID: 1386757237}
-  firingOrigin: {fileID: 725767935}
-  targetController: {fileID: 1114408996}
-  sessionManager: {fileID: 1448468351}
-  weaponController: {fileID: 408915513}
-  weaponArmoryController: {fileID: 1448468346}
-  vfxController: {fileID: 1448468348}
-  audioController: {fileID: 1448468347}
-  hudDocument: {fileID: 1616445525}
-  tracerPrefab: {fileID: 5707287043996687475, guid: 88c12ea692ed28149ab3b3ce5c70eddb, type: 3}
-  maxRayDistance: 120
-  liveTracerDuration: 0.45
-  tracerWidth: 0.018
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
---- !u!4 &1448468353
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 709466834}
-  m_Father: {fileID: 397577067}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &1448468354
+--- !u!82 &1412947766
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1448468345}
+  m_GameObject: {fileID: 1412947764}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
@@ -2522,6 +2703,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!4 &1412947767
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412947764}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397577067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1567442096
 GameObject:
   m_ObjectHideFlags: 0
@@ -2665,11 +2861,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AMIShootingSimulation.UI.SimulationHUDController
   uiDocument: {fileID: 1616445525}
-  sessionManager: {fileID: 1448468351}
+  sessionManager: {fileID: 246813317}
   targetController: {fileID: 1114408996}
-  replayController: {fileID: 1448468350}
-  udpListener: {fileID: 1448468349}
-  weaponArmoryController: {fileID: 1448468346}
+  replayController: {fileID: 735628024}
+  udpListener: {fileID: 830801936}
+  weaponArmoryController: {fileID: 392867364}
   postShotLimitAnalysisDelaySeconds: 1.5
 --- !u!114 &1616445525
 MonoBehaviour:

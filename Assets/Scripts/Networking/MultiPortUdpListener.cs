@@ -11,8 +11,10 @@ using UnityEngine;
 namespace AMIShootingSimulation.Networking
 {
     /// <summary>
-    /// Listens on multiple configured UDP ports using dedicated background threads so waiting
-    /// for network packets never blocks the Unity main thread. Marshals events safely to Update().
+    /// Bidirectional non-blocking UDP service:
+    /// - Receives on multiple configured ports via dedicated background threads.
+    /// - Continuously sends live simulation telemetry (heartbeat + instant shot/state packets)
+    ///   via a background UdpClient without blocking the Unity main thread.
     /// </summary>
     public class MultiPortUdpListener : MonoBehaviour
     {
@@ -24,25 +26,37 @@ namespace AMIShootingSimulation.Networking
             public string note;
         }
 
-        [Header("UDP Configuration")]
+        [Header("UDP Receive Configuration")]
         [SerializeField] private int[] listenPorts = { 5005, 5006 };
         [SerializeField] private bool startOnEnable = true;
+
+        [Header("Continuous UDP Send Configuration")]
+        [SerializeField] private bool continuousStreamEnabled = true;
+        [SerializeField] private string sendTargetHost = "127.0.0.1";
+        [SerializeField] private int sendTargetPort = 5005;
+        [SerializeField] private float streamIntervalSeconds = 1.0f;
 
         [Header("Optional Session Integration")]
         [SerializeField] private SessionManager sessionManager;
 
         public IReadOnlyList<int> ConfiguredPorts => listenPorts;
         public bool IsListening { get; private set; }
+        public bool IsStreamingEnabled => continuousStreamEnabled;
+        public string SendTargetHost => sendTargetHost;
+        public int SendTargetPort => sendTargetPort;
+        public int TotalPacketsSent { get; private set; }
         public int TotalPacketsReceived { get; private set; }
         public int TotalErrorCount { get; private set; }
-        public string LastTelemetryNote { get; private set; } = "No external UDP notes yet.";
+        public string LastTelemetryNote { get; private set; } = "Continuous UDP telemetry ready.";
 
         public event Action<UdpMessageEvent> OnUdpEventProcessed;
 
         private readonly ConcurrentQueue<UdpMessageEvent> _mainThreadQueue = new ConcurrentQueue<UdpMessageEvent>();
         private readonly List<UdpClient> _clients = new List<UdpClient>();
         private readonly List<Thread> _threads = new List<Thread>();
+        private UdpClient _sendClient;
         private volatile bool _stopRequested;
+        private float _streamTimer;
 
         private void OnEnable()
         {
@@ -50,16 +64,64 @@ namespace AMIShootingSimulation.Networking
             {
                 StartListeners();
             }
+            EnsureSenderInitialized();
+            SubscribeSessionEvents();
         }
 
         private void OnDisable()
         {
+            UnsubscribeSessionEvents();
             StopListeners();
+            CloseSender();
         }
 
         private void OnApplicationQuit()
         {
+            UnsubscribeSessionEvents();
             StopListeners();
+            CloseSender();
+        }
+
+        public void SetStreamingEnabled(bool enabled)
+        {
+            continuousStreamEnabled = enabled;
+            _streamTimer = 0f;
+            if (enabled)
+            {
+                SendTelemetrySnapshot("STREAM_ON");
+            }
+        }
+
+        public void SetSendTarget(string host, int port)
+        {
+            TrySetSendTarget(host, port, out _);
+        }
+
+        public bool TrySetSendTarget(string host, int port, out string error)
+        {
+            error = null;
+            if (string.IsNullOrWhiteSpace(host))
+            {
+                error = "Target host/IP cannot be empty.";
+                return false;
+            }
+
+            if (port < 1 || port > 65535)
+            {
+                error = "Target port must be between 1 and 65535.";
+                return false;
+            }
+
+            sendTargetHost = host.Trim();
+            sendTargetPort = port;
+            _streamTimer = 0f;
+            SendTelemetrySnapshot("TARGET_SET");
+            return true;
+        }
+
+        public void SendManualPing()
+        {
+            SendTelemetrySnapshot("PING");
         }
 
         public void StartListeners()
@@ -130,6 +192,107 @@ namespace AMIShootingSimulation.Networking
 
             _clients.Clear();
             _threads.Clear();
+        }
+
+        private void EnsureSenderInitialized()
+        {
+            if (_sendClient == null)
+            {
+                _sendClient = new UdpClient();
+            }
+        }
+
+        private void CloseSender()
+        {
+            try { _sendClient?.Close(); } catch { /* ignore shutdown close */ }
+            _sendClient = null;
+        }
+
+        private void SubscribeSessionEvents()
+        {
+            if (sessionManager == null) return;
+            sessionManager.OnShotRecorded += HandleShotRecorded;
+            sessionManager.OnSessionStateChanged += HandleSessionStateChanged;
+        }
+
+        private void UnsubscribeSessionEvents()
+        {
+            if (sessionManager == null) return;
+            sessionManager.OnShotRecorded -= HandleShotRecorded;
+            sessionManager.OnSessionStateChanged -= HandleSessionStateChanged;
+        }
+
+        private void HandleShotRecorded(ShotRecord shot)
+        {
+            if (!continuousStreamEnabled || shot == null) return;
+            string detail = $"Shot #{shot.shotOrder}: {shot.zoneName} (+{shot.points}) @ {shot.elapsedSeconds:F2}s";
+            SendUdpPacket("SHOT", detail);
+        }
+
+        private void HandleSessionStateChanged(SessionState state)
+        {
+            if (!continuousStreamEnabled) return;
+            string sessionId = sessionManager?.CurrentSession?.sessionId ?? "--------";
+            SendUdpPacket("STATE", $"{sessionId} -> {state}");
+        }
+
+        private void SendTelemetrySnapshot(string command)
+        {
+            string sessionId = sessionManager?.CurrentSession?.sessionId ?? "--------";
+            string state = sessionManager != null ? sessionManager.CurrentState.ToString().ToUpperInvariant() : "READY";
+            int shots = sessionManager?.CurrentSession?.shotCount ?? 0;
+            int score = sessionManager?.CurrentSession?.totalScore ?? 0;
+            float rem = sessionManager != null ? sessionManager.RemainingSeconds : 60f;
+            string detail = $"{sessionId} | {state} | {shots}/10 | {score}pts | {rem:F1}s";
+            SendUdpPacket(command, detail);
+        }
+
+        public void SendUdpPacket(string command, string detail)
+        {
+            if (_stopRequested) return;
+            EnsureSenderInitialized();
+            var client = _sendClient;
+            if (client == null) return;
+
+            string safeCmd = string.IsNullOrWhiteSpace(command) ? "TELEMETRY" : command.Trim().ToUpperInvariant();
+            string safeDetail = detail ?? string.Empty;
+            string payload = JsonUtility.ToJson(new UdpJsonCommand { command = safeCmd, detail = safeDetail });
+            byte[] bytes = Encoding.UTF8.GetBytes(payload);
+            string targetHost = string.IsNullOrWhiteSpace(sendTargetHost) ? "127.0.0.1" : sendTargetHost.Trim();
+            int targetPort = Mathf.Clamp(sendTargetPort, 1, 65535);
+
+            try
+            {
+                // Non-blocking async UDP send
+                _ = client.SendAsync(bytes, bytes.Length, targetHost, targetPort).ContinueWith(t =>
+                {
+                    if (_stopRequested) return;
+
+                    if (t.IsFaulted)
+                    {
+                        Exception inner = t.Exception?.GetBaseException();
+                        if (inner is ObjectDisposedException) return;
+                        EnqueueError(targetPort, $"Send failed ({targetHost}:{targetPort}): {inner?.Message ?? "Unknown error"}");
+                    }
+                    else if (_mainThreadQueue.Count < 256)
+                    {
+                        _mainThreadQueue.Enqueue(new UdpMessageEvent
+                        {
+                            port = targetPort,
+                            remoteEndPoint = $"{targetHost}:{targetPort}",
+                            rawPayload = payload,
+                            command = safeCmd,
+                            detail = safeDetail,
+                            receivedAtUtc = DateTime.UtcNow.ToString("HH:mm:ss"),
+                            isOutgoing = true
+                        });
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                EnqueueError(targetPort, $"Send failed ({targetHost}:{targetPort}): {ex.Message}");
+            }
         }
 
         private void ReceiveLoop(int port, UdpClient client)
@@ -234,7 +397,6 @@ namespace AMIShootingSimulation.Networking
                 }
             }
 
-            // Plain-text format: COMMAND or COMMAND:DETAIL
             int colonIdx = raw.IndexOf(':');
             if (colonIdx > 0)
             {
@@ -252,6 +414,7 @@ namespace AMIShootingSimulation.Networking
 
         private void EnqueueError(int port, string message)
         {
+            if (_mainThreadQueue.Count >= 256) return;
             _mainThreadQueue.Enqueue(new UdpMessageEvent
             {
                 port = port,
@@ -266,6 +429,16 @@ namespace AMIShootingSimulation.Networking
 
         private void Update()
         {
+            if (continuousStreamEnabled)
+            {
+                _streamTimer += Time.unscaledDeltaTime;
+                if (_streamTimer >= Mathf.Max(0.25f, streamIntervalSeconds))
+                {
+                    _streamTimer = 0f;
+                    SendTelemetrySnapshot("TELEMETRY");
+                }
+            }
+
             // Drain queue safely on the Unity main thread
             int processedThisFrame = 0;
             while (processedThisFrame < 32 && _mainThreadQueue.TryDequeue(out UdpMessageEvent evt))
@@ -274,6 +447,10 @@ namespace AMIShootingSimulation.Networking
                 if (evt.isError || evt.isMalformed)
                 {
                     TotalErrorCount++;
+                }
+                else if (evt.isOutgoing)
+                {
+                    TotalPacketsSent++;
                 }
                 else
                 {
@@ -294,6 +471,10 @@ namespace AMIShootingSimulation.Networking
                     break;
                 case "PING":
                     LastTelemetryNote = $"PING received on port {evt.port} at {evt.receivedAtUtc}";
+                    break;
+                case "TELEMETRY":
+                case "SHOT":
+                case "STATE":
                     break;
                 case "START":
                     sessionManager?.StartSession();

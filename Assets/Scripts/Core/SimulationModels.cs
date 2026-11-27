@@ -99,10 +99,12 @@ namespace AMIShootingSimulation.Core
         public string username = "root";
         public string password = "";
         public int connectionTimeoutSeconds = 5;
+        public bool allowPublicKeyRetrieval = true;
+        public string sslMode = "Preferred";
 
         public string BuildConnectionString()
         {
-            return $"Server={host};Port={port};Database={database};Uid={username};Pwd={password};ConnectionTimeout={connectionTimeoutSeconds};SslMode=Preferred;";
+            return $"Server={host};Port={port};Database={database};Uid={username};Pwd={password};ConnectionTimeout={connectionTimeoutSeconds};SslMode={sslMode};AllowPublicKeyRetrieval={allowPublicKeyRetrieval};";
         }
     }
 
@@ -116,5 +118,6 @@ namespace AMIShootingSimulation.Core
         public string receivedAtUtc;
         public bool isError;
         public bool isMalformed;
+        public bool isOutgoing;
     }
 }

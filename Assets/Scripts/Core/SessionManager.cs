@@ -230,6 +230,33 @@ namespace AMIShootingSimulation.Core
             await SaveCurrentSessionToMySqlAsync();
         }
 
+        public async Task<DatabaseSaveResult> TestDatabaseConnectionAsync(DatabaseConfig overrideConfig = null)
+        {
+            _repository ??= new MySqlSessionRepository();
+            return await _repository.TestConnectionAsync(overrideConfig);
+        }
+
+        public async Task<DatabaseSaveResult> SaveAndTestDatabaseConfigAsync(DatabaseConfig config)
+        {
+            if (!DatabaseConfigLoader.SaveUserConfig(config, out string savedPath, out string saveError))
+            {
+                return new DatabaseSaveResult { Success = false, Message = $"Failed to save config: {saveError}" };
+            }
+
+            var testResult = await TestDatabaseConnectionAsync(config);
+            if (testResult.Success && CurrentState == SessionState.Ended && CurrentSession != null && !IsSavingToDatabase)
+            {
+                await SaveCurrentSessionToMySqlAsync();
+                return new DatabaseSaveResult
+                {
+                    Success = LastDatabaseSaveSucceeded ?? testResult.Success,
+                    Message = LastDatabaseStatusMessage
+                };
+            }
+
+            return testResult;
+        }
+
         private async Task SaveCurrentSessionToMySqlAsync()
         {
             if (CurrentSession == null) return;
@@ -239,6 +266,7 @@ namespace AMIShootingSimulation.Core
             OnDatabaseSaveStatusChanged?.Invoke(false, LastDatabaseStatusMessage);
 
             var result = await _repository.SaveSessionAsync(CurrentSession);
+            if (this == null || !Application.isPlaying) return;
 
             IsSavingToDatabase = false;
             LastDatabaseSaveSucceeded = result.Success;

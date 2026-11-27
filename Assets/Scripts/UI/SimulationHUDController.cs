@@ -27,6 +27,7 @@ namespace AMIShootingSimulation.UI
         private AnalysisDrawerPresenter _analysisPresenter;
         private UdpMonitorPresenter _udpPresenter;
         private ArmoryOverlayPresenter _armoryPresenter;
+        private DbSettingsPresenter _dbSettingsPresenter;
         private VisualElement _boundRoot;
 
         private void Awake()
@@ -42,6 +43,7 @@ namespace AMIShootingSimulation.UI
             _telemetryPresenter = new HudTelemetryPresenter(sessionManager, _analysisPresenter.HideDrawer);
             _udpPresenter = new UdpMonitorPresenter(udpListener);
             _armoryPresenter = new ArmoryOverlayPresenter(sessionManager, weaponArmoryController, uiDocument);
+            _dbSettingsPresenter = new DbSettingsPresenter(sessionManager);
         }
 
         private void OnEnable()
@@ -82,6 +84,7 @@ namespace AMIShootingSimulation.UI
             _analysisPresenter?.Bind(root);
             _udpPresenter?.Bind(root);
             _armoryPresenter?.Bind(root);
+            _dbSettingsPresenter?.Bind(root);
 
             _telemetryPresenter?.RefreshHud();
             _telemetryPresenter?.RefreshButtonStates();
